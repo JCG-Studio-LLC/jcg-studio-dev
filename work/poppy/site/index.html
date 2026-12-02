@@ -79,8 +79,10 @@
   .ticks { position: absolute; left: var(--pad); bottom: clamp(60px, 10vh, 100px); display: flex; gap: 8px; } .ticks i { width: 28px; height: 2px; background: currentColor; opacity: .25; transition: opacity .4s; } .ticks i.on { opacity: 1; }
 
   /* 3 · light on paper */
-  .glow { padding: 0; min-height: 100vh; min-height: 100svh; overflow: hidden; display: flex; align-items: flex-end; }
-  .glow canvas, .glow > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* a tall section too: its stage stays put while the scroll pulls the picture back and sends the light down the cast */
+  .glow { padding: 0; height: 280vh; height: 280svh; }
+  .glow .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: flex-end; }
+  .glow canvas, .glow .pin > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .glow .copy { position: relative; z-index: 1; padding: var(--pad); padding-bottom: clamp(96px, 14vh, 140px); }
 
   /* 4 · how it arrives: pictures open like a shutter and settle */
@@ -136,7 +138,7 @@
     footer { padding-bottom: 26px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; } .buy .shelf, .buy .box1 { transform: none; opacity: 1; }
+    html { scroll-behavior: auto; } .buy .shelf, .buy .box1 { transform: none; opacity: 1; } .glow { height: 100vh; height: 100svh; }
     .lines > span > i, .rise, .shot, .shot img, .step { transition: none; transform: none; clip-path: none; } .rise { opacity: 1; } .shot3d > div { animation: none; }
   }
 </style>
@@ -187,10 +189,12 @@
     </div>
   </section>
 
-  <section class="s glow" data-tone="paper" data-in>
-    <img src="assets/light.webp" width="1536" height="1024" alt="Amber light cast through a glass petal onto paper" loading="lazy">
-    <canvas data-light="assets/light.webp"></canvas>
-    <div class="copy"><p class="display mid lines"><span><i>Amber glass catches</i></span><span><i>the last light at the</i></span><span><i>edge of the field.</i></span></p></div>
+  <section class="s glow" data-tone="paper">
+    <div class="pin">
+      <img src="assets/light.webp" width="1536" height="1024" alt="Amber light cast through a glass petal onto paper" loading="lazy">
+      <canvas data-light="assets/light.webp"></canvas>
+      <div class="copy"><p class="display mid lines"><span><i>Amber glass catches</i></span><span><i>the last light at the</i></span><span><i>edge of the field.</i></span></p></div>
+    </div>
   </section>
 
   <section class="s arrive" data-tone="parchment">
@@ -252,7 +256,7 @@
   </div>
 </aside>
 
-<script src="../bloom.js?v=20261202n" defer></script>
-<script src="fx.js?v=20261202n" defer></script>
+<script src="../bloom.js?v=20261202p" defer></script>
+<script src="fx.js?v=20261202p" defer></script>
 </body>
 </html>

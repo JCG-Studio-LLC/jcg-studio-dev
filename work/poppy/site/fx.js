@@ -3,6 +3,7 @@
    - tone: the top bar takes its colour from the section it sits over; the notes slide up over the first screen like a curtain
    - the notes scene: the scroll turns the petal sweeps in, brings the bottle up, walks top / heart / base, and sends light across the glass
    - the bag: size and price, add to bag, the bag panel, and the buy bar that follows down the page
+   - the light on paper: its stage stays put too; the scroll pulls the picture back, sends a wave of light down the cast and stirs it
    - light on the bottle (canvas[data-glass]) and on the paper (canvas[data-light]): the kit's images, lit live in WebGL */
 (function(){
   if('scrollRestoration' in history) history.scrollRestoration = 'manual';     // a reload starts at the top, so the page opens the way it was designed to
@@ -21,6 +22,7 @@
   var bottle = scene.querySelector('.bottle'), head = scene.querySelector('.head'), steps = all('.step', scene), ticks = all('.ticks i', scene);
   var drifts = all('[data-drift]'), buybar = document.querySelector('.buybar'), firstAdd = document.getElementById('first-add'), foot = document.querySelector('footer');
   var hero = document.getElementById('top'), sceneP = 0, ticking = false;
+  var glow = document.querySelector('.glow'), glowCopy = glow.querySelector('.copy'), glowP = 0;
   function update(){
     ticking = false;
     var vh = window.innerHeight, mid = vh*.5, i, r;
@@ -45,6 +47,10 @@
     head.classList.toggle('in', p >= parseFloat(head.getAttribute('data-from')));
     for(i = 0; i < steps.length; i++) steps[i].classList.toggle('on', p >= parseFloat(steps[i].getAttribute('data-from')) && p < parseFloat(steps[i].getAttribute('data-to')));
     for(i = 0; i < ticks.length; i++) ticks[i].classList.toggle('on', i < at);
+    // the light on paper: 0 when its stage arrives, 1 when the stage lets go; the line comes up once the light has had a moment alone
+    r = glow.getBoundingClientRect();
+    glowP = still ? .7 : clamp(-r.top/Math.max(1, r.height - vh));
+    glowCopy.classList.toggle('in', still ? r.top < vh*.7 : glowP > .14);
     // the buy bar follows once the first button is off the top, until the footer arrives
     var shown = firstAdd.getBoundingClientRect().bottom < 0 && foot.getBoundingClientRect().top > vh*.94;
     buybar.classList.toggle('show', shown); buybar.setAttribute('aria-hidden', shown ? 'false' : 'true');
@@ -101,7 +107,15 @@
     'float hash(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }',
     'float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);',
     '  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }'].join('\n');
-  var HEAD = 'precision highp float;\nuniform sampler2D uTex; uniform vec2 uRes, uLight; uniform float uTime, uP, uTouch, uImg;\n' + NOISE + '\n';
+  var HEAD = 'precision highp float;\nuniform sampler2D uTex; uniform vec2 uRes, uLight; uniform float uTime, uP, uTouch, uImg, uG;\n' + NOISE + '\n';
+  var CAUST = [
+    'float caust(vec2 q, float t){',                                                    // the classic rippling-light pattern, kept between 0 and 1
+    '  vec2 p = mod(q*6.2831853, 6.2831853)-250.; vec2 i = p; float c = 1., inten = .005;',
+    '  for(int n=0;n<5;n++){ float tt = t*(1.-(3.5/float(n+1)));',
+    '    i = p + vec2(cos(tt-i.x)+sin(tt+i.y), sin(tt-i.y)+cos(tt+i.x));',
+    '    c += 1./length(vec2(p.x/(sin(i.x+tt)/inten), p.y/(cos(i.y+tt)/inten))); }',
+    '  c /= 5.; c = 1.17-pow(c,1.4); return clamp(pow(abs(c),8.), 0., 1.);',
+    '}'].join('\n') + '\n';
 
   var GLASS = HEAD + [
     'void main(){',
@@ -121,19 +135,13 @@
     '  gl_FragColor = vec4(c, al);',
     '}'].join('\n');
 
-  var LIGHT = HEAD + [
-    'float caust(vec2 q, float t){',                                                    // the classic rippling-light pattern, kept between 0 and 1
-    '  vec2 p = mod(q*6.2831853, 6.2831853)-250.; vec2 i = p; float c = 1., inten = .005;',
-    '  for(int n=0;n<5;n++){ float tt = t*(1.-(3.5/float(n+1)));',
-    '    i = p + vec2(cos(tt-i.x)+sin(tt+i.y), sin(tt-i.y)+cos(tt+i.x));',
-    '    c += 1./length(vec2(p.x/(sin(i.x+tt)/inten), p.y/(cos(i.y+tt)/inten))); }',
-    '  c /= 5.; c = 1.17-pow(c,1.4); return clamp(pow(abs(c),8.), 0., 1.);',
-    '}',
+  var LIGHT = HEAD + CAUST + [
     'void main(){',
     '  vec2 sc = gl_FragCoord.xy/uRes;',
     '  float ca = uRes.x/uRes.y;',                                                        // fill the frame like object-fit: cover, holding the petal in view
     '  vec2 s = ca > uImg ? vec2(1., uImg/ca) : vec2(ca/uImg, 1.);',
-    '  vec2 f = clamp(vec2(.62,.5), s*.5, 1.-s*.5);',
+    '  s *= .84 + .16*uG;',                                                              // the scroll pulls the picture back, from close on the glass
+    '  vec2 f = clamp(mix(vec2(.74,.60), vec2(.62,.5), uG), s*.5, 1.-s*.5);',
     '  vec2 uv = (sc-.5)*s + f;',
     '  float t = uTime;',
     '  vec2 flow = vec2(noise(uv*5.+vec2(t*.07,-t*.05)), noise(uv*5.+vec2(-t*.06,t*.08)+9.))-.5;',
@@ -141,9 +149,11 @@
     '  float mx = max(b.r,max(b.g,b.b)), mn = min(b.r,min(b.g,b.b)); float sat = (mx-mn)/max(mx,1e-3);',
     '  float m = smoothstep(.16,.42,sat)*(1.-smoothstep(.62,.86,sat));',                  // the pool of light on the paper: not the bare paper, not the petal
     '  vec3 c = texture2D(uTex, uv + flow*.012*m).rgb;',
-    '  float k = caust(uv*vec2(2.4,1.6)+flow*.10, t*.45);',
+    '  float k = caust(uv*vec2(2.4,1.6)+flow*.10, t*.45 + uG*3.);',                       // the scroll stirs the light
     '  vec2 tl = sc-uLight; float L = exp(-dot(tl,tl)/.07)*(.25+.75*uTouch);',
-    '  c += vec3(1.,.70,.28)*k*m*(.22+.6*L) + c*L*.14;',
+    '  float d = dot(uv-vec2(.80,.68), vec2(-.78,-.62));',                                // how far down the cast, from the lip of the glass
+    '  float wave = exp(-pow((d-(-.15+uG*1.3))*4.5, 2.));',                               // a wave of light runs down it with the scroll
+    '  c += vec3(1.,.70,.28)*k*m*(.16+.16*uG+.4*wave+.6*L) + c*m*wave*.2 + c*L*.14;',
     '  gl_FragColor = vec4(c, 1.);',
     '}'].join('\n');
 
@@ -157,7 +167,7 @@
     gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag)); gl.linkProgram(prog); gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['uTex','uRes','uLight','uTime','uP','uTouch','uImg'].forEach(function(n){ U[n] = gl.getUniformLocation(prog, n); });
+    var U = {}; ['uTex','uRes','uLight','uTime','uP','uTouch','uImg','uG'].forEach(function(n){ U[n] = gl.getUniformLocation(prog, n); });
     var W = 0, H = 0, visible = false, running = false, t0 = performance.now();
     var light = [.5,.6], target = [.5,.6], touch = 0, touchTarget = 0, lastMove = -1e9;
     function resize(){
@@ -177,13 +187,20 @@
       var t = (now-t0)/1000;
       if(now-lastMove > 2600){ touchTarget = 0; target[0] = .5+.3*Math.sin(t*.23); target[1] = .55+.25*Math.sin(t*.31+1.1); }
       light[0] += (target[0]-light[0])*.07; light[1] += (target[1]-light[1])*.07; touch += (touchTarget-touch)*.05;
-      if(canvas.clientWidth*Math.min(window.devicePixelRatio || 1, 2) !== W) resize();
-      gl.uniform1f(U.uTime, still ? 8 : t); gl.uniform1f(U.uP, sceneP); gl.uniform1f(U.uTouch, touch); gl.uniform2f(U.uLight, light[0], light[1]);
+      if(Math.round(canvas.clientWidth*Math.min(window.devicePixelRatio || 1, 2)) !== W) resize();
+      gl.uniform1f(U.uTime, still ? 8 : t); gl.uniform1f(U.uP, sceneP); gl.uniform1f(U.uG, glowP); gl.uniform1f(U.uTouch, touch); gl.uniform2f(U.uLight, light[0], light[1]);
       gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
       if(still && touch < .01 && !touchTarget) return;
       kick();
     }
     function kick(){ if(!running){ running = true; requestAnimationFrame(frame); } }
+    function start(){
+      resize();
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', point, {passive:true}); window.addEventListener('pointerdown', point, {passive:true});
+      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if(visible) kick(); }, {threshold:0}).observe(canvas);
+      document.addEventListener('visibilitychange', function(){ if(!document.hidden) kick(); });
+    }
     var img = new Image();
     img.onload = function(){
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -192,11 +209,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.uniform1i(U.uTex, 0); gl.uniform1f(U.uImg, img.naturalWidth/img.naturalHeight);
-      resize(); canvas.parentNode.classList.add('gl');
-      window.addEventListener('resize', resize);
-      window.addEventListener('pointermove', point, {passive:true}); window.addEventListener('pointerdown', point, {passive:true});
-      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if(visible) kick(); }, {threshold:0}).observe(canvas);
-      document.addEventListener('visibilitychange', function(){ if(!document.hidden) kick(); });
+      canvas.parentNode.classList.add('gl'); start();
     };
     img.src = src;
   }
