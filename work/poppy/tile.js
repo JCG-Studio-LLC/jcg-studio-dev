@@ -3,7 +3,7 @@
 // With a mouse: hover the tile and the page scrolls from top to bottom so its motion plays; leave and it returns to the top.
 // On a touch screen there is no hover, so the page scrolls while the tile is mostly in view.
 // The live page is only loaded once it is needed and is let go when the tile leaves the screen; reduced motion keeps the still.
-const V = '20261202m', PAGE_W = 1440, PAGE_H = 820;       // the page is laid out at this size, then scaled to fit the screen
+const V = '20261202n', PAGE_W = 1440, PAGE_H = 820;       // the page is laid out at this size, then scaled to fit the screen
 export const html = `<img class="tl-bg" src="@R@assets/img/work/poppy/tile-bg-1000.webp?v=${V}" srcset="@R@assets/img/work/poppy/tile-bg-1000.webp?v=${V} 1000w, @R@assets/img/work/poppy/tile-bg.webp?v=${V} 1463w" sizes="(min-width: 1000px) 33vw, (min-width: 560px) 50vw, 100vw" alt=""><div class="tl-fg pp-screen" style="left:21.668%;top:19.336%;width:56.664%;height:46.094%"><img class="pp-poster" src="@R@assets/img/work/poppy/tile-screen-720.webp?v=${V}" srcset="@R@assets/img/work/poppy/tile-screen-720.webp?v=${V} 720w, @R@assets/img/work/poppy/tile-screen-1440.webp?v=${V} 1440w" sizes="(min-width: 1000px) 20vw, (min-width: 560px) 30vw, 60vw" alt=""><iframe class="pp-live" data-src="@R@work/poppy/site/?v=${V}" title="" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>`;
 export const css = `
 [data-tile] .tl .pp-screen { overflow: hidden; background: #FBF5EB; }

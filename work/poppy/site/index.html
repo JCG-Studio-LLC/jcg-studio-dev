@@ -60,8 +60,8 @@
   .shot3d canvas, .shot3d img { position: absolute; inset: 0; width: 100%; height: 100%; } .gl > img { visibility: hidden; }
   @keyframes float { from { transform: translateY(-1.2%) rotate(-.6deg); } to { transform: translateY(1.2%) rotate(.6deg); } }
   .box1 { display: grid; align-content: start; gap: clamp(14px, 2vh, 22px); padding: clamp(18px, 3vh, 30px) var(--pad) clamp(40px, 6vh, 64px); }
-  .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .sizes { display: flex; gap: 8px; } .sizes button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); transition: background-color .25s, color .25s, border-color .25s; }
+  .price-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .sizes { display: flex; gap: 6px; } .sizes button { min-height: 44px; padding: 0 13px; border: 1px solid var(--line); transition: background-color .25s, color .25s, border-color .25s; }
   .sizes button[aria-pressed="true"] { background: var(--charcoal); color: var(--parchment); border-color: var(--charcoal); }
   .box1 .btn { width: 100%; } .perks { display: grid; gap: 6px; opacity: .7; } .perks .label { text-transform: none; letter-spacing: .02em; }
 
@@ -96,7 +96,7 @@
   .details details { border-top: 1px solid var(--line); } .details details:last-of-type { border-bottom: 1px solid var(--line); }
   .details summary { display: flex; align-items: center; justify-content: space-between; min-height: 64px; cursor: pointer; list-style: none; } .details summary::-webkit-details-marker { display: none; }
   .details summary::after { content: "+"; font: 400 26px/1 'Instrument Serif', serif; transition: transform .4s var(--ease); } .details details[open] summary::after { transform: rotate(45deg); }
-  .details details .body { padding: 0 0 22px; max-width: 46ch; }
+  .details details .body { padding: 0 0 22px; max-width: 46ch; } .details details .body.list { margin-top: -10px; opacity: .7; font-size: 14px; }
 
   /* 6 · the close. phones: the photograph, then the line under it on charcoal; wide screens: the line over the photograph */
   .close { padding: 0; overflow: hidden; color: var(--parchment); }
@@ -163,12 +163,13 @@
         <div class="sizes" role="group" aria-label="Size">
           <button class="label" type="button" data-size="50 ml" data-cost="165" aria-pressed="true">50 ml</button>
           <button class="label" type="button" data-size="100 ml" data-cost="245" aria-pressed="false">100 ml</button>
+          <button class="label" type="button" data-size="Refill 100 ml" data-cost="135" aria-pressed="false">Refill</button>
         </div>
       </div>
       <button class="btn rise late" type="button" data-add id="first-add">Add to bag</button>
       <div class="perks rise later">
-        <p class="label">A scent blotter comes with every order.</p>
-        <p class="label">Complimentary shipping and returns in the United States.</p>
+        <p class="label">Smell the blotter first. Not for you? Return the sealed bottle.</p>
+        <p class="label">Keep the bottle. Refill it when it’s empty.</p>
       </div>
     </div>
   </section>
@@ -202,16 +203,18 @@
       <figure class="shot" data-in><img src="assets/unboxing.webp" width="1536" height="1024" alt="The open carton with the bottle inside" loading="lazy"></figure>
       <figure class="shot" data-in><img src="assets/blotter.webp" width="1672" height="941" alt="The petal-shaped scent blotter sliding out of its glassine sleeve" loading="lazy"></figure>
     </div>
-    <div class="after" data-in><p class="display small lines"><span><i><em>A petal in the hand.</em></i></span></p><p class="label rise">A scent blotter comes with every order.</p></div>
+    <div class="after" data-in><p class="display small lines"><span><i><em>A petal in the hand.</em></i></span></p><p class="label rise">Try the scent on the blotter before opening the bottle.</p></div>
   </section>
 
   <section class="s details" data-tone="paper">
     <h2 class="display mid lines" data-in><span><i>Poppy</i></span><span><i><em>Eau de Parfum</em></i></span></h2>
     <div>
       <details open><summary class="label">Size</summary><p class="body">Eau de parfum. Choose 50 ml / 1.7 fl oz for $165 or 100 ml / 3.4 fl oz for $245.</p></details>
+      <details><summary class="label">Refill</summary><p class="body">The 100 ml refill costs $135. Its recyclable aluminum flask has a pouring spout. Refill either bottle size; it provides two fills for the 50 ml bottle.</p></details>
+      <details><summary class="label">What’s in it</summary><p class="body">Alcohol, water and fragrance. It lasts about five to six hours on skin, then fades.</p><p class="body list">Alcohol Denat., Aqua (Water), Parfum (Fragrance), Limonene, Linalool, Citral, Benzyl Benzoate, Alpha-Isomethyl Ionone, Coumarin.</p></details>
       <details><summary class="label">The bottle</summary><p class="body">Amber glass shaped like an open poppy, finished with a gold cap shaped like a poppy seed pod.</p></details>
-      <details><summary class="label">How to wear</summary><p class="body">Mist onto wrists and neck. Let the fragrance settle on skin without rubbing.</p></details>
-      <details><summary class="label">Shipping and returns</summary><p class="body">Complimentary shipping and returns in the United States.</p></details>
+      <details><summary class="label">How to wear</summary><p class="body">Apply to skin. Take a moment to smell it for yourself.</p></details>
+      <details><summary class="label">Shipping and returns</summary><p class="body">Shipping and returns are complimentary in the United States. Every order includes a scent blotter. Smell it first; if it’s not for you, return the bottle sealed within 30 days.</p></details>
     </div>
   </section>
 
@@ -249,7 +252,7 @@
   </div>
 </aside>
 
-<script src="../bloom.js?v=20261202k" defer></script>
-<script src="fx.js?v=20261202k" defer></script>
+<script src="../bloom.js?v=20261202n" defer></script>
+<script src="fx.js?v=20261202n" defer></script>
 </body>
 </html>
