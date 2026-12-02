@@ -57,6 +57,11 @@
   .f img, .f video { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: var(--ar, 3 / 2); background: #15171a; }
   .f figcaption { margin-top: 8px; }
   .vidfig video { aspect-ratio: 9 / 16; }
+  /* the whole dive as a film (2026-12-02), in the grid tile's look: the site's screen centred on a photo, corners rounded, a soft
+     shadow; it plays while it is on screen, like the other films. Pictures and films: marketing/portfolio/kolossal/build/tile.py */
+  .f.filmfig { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #15171a; }
+  .f.filmfig img { position: absolute; inset: 0; aspect-ratio: auto; }
+  .f.filmfig video { position: absolute; left: 16.445%; top: 10.694%; width: 67.11%; height: 78.611%; aspect-ratio: auto; border-radius: 1.164% / 1.767%; box-shadow: 0 clamp(6px, 1vw, 16px) clamp(18px, 3vw, 48px) rgba(0, 0, 0, .3); }
   .js .f[data-reveal] img, .js .f[data-reveal] video { clip-path: inset(14% 0 0 0); transition: clip-path 1.2s var(--ease-out); }
   .js .f[data-reveal].in img, .js .f[data-reveal].in video { clip-path: inset(0); }
   @media (prefers-reduced-motion: reduce) { .js .f[data-reveal] img, .js .f[data-reveal] video { clip-path: none; transition: none; } }
@@ -176,11 +181,11 @@
 
   <section class="sec cs" id="website" aria-labelledby="h-website"><div class="wrap">
     <div class="s-head" data-reveal><p class="hud">Website</p><h2 id="h-website">A dive through the website</h2><p>I designed the site as one long descent from the surface to 2,000 m, with darkening water and a depth reading following the scroll. At the bottom, a lamp lights the colossal squid.</p></div>
+    <figure class="f filmfig" data-reveal><img src="../../assets/img/work/kolossal/film-bg.webp?v=20261202b" width="1920" height="1080" alt="" loading="lazy"><video data-film="../../assets/video/kolossal/scroll" data-v="20261202w" poster="../../assets/img/work/kolossal/film-poster.webp?v=20261202w" muted loop playsinline preload="none" aria-label="The whole site scrolling: from the name at the surface down through darkening water to the colossal squid"></video></figure>
     <div class="cs-films">
-      <figure class="f vidfig" data-reveal><video src="../../assets/video/kolossal/01-the-plunge.mp4" poster="../../assets/video/kolossal/01-the-plunge.jpg" muted loop playsinline controls preload="none" aria-label="The site opening: the water rises over the name and the dive begins"></video><figcaption class="hud">The plunge</figcaption></figure>
+      <figure class="f vidfig" data-reveal><video src="../../assets/video/kolossal/01-the-plunge.mp4?v=20261202x" poster="../../assets/video/kolossal/01-the-plunge.jpg?v=20261202x" muted loop playsinline controls preload="none" aria-label="The site opening: the water rises over the name and the dive begins"></video><figcaption class="hud">The plunge</figcaption></figure>
       <figure class="f vidfig" data-reveal><video src="../../assets/video/kolossal/02-the-squid.mp4" poster="../../assets/video/kolossal/02-the-squid.jpg" muted loop playsinline controls preload="none" aria-label="Scrolling down the colossal squid, from fins to tentacles"></video><figcaption class="hud">The colossal squid</figcaption></figure>
     </div>
-    <div class="bx-row"><figure class="f" data-reveal style="--ar:16 / 10"><img src="../../assets/img/work/kolossal/reel/hero.webp" width="1440" height="900" alt="The site's opening screen: the Kolossal name half under water, an iceberg behind" loading="lazy"><figcaption class="hud">The surface</figcaption></figure></div>
     <div class="bx-row bx-row--2">
       <figure class="f" data-reveal style="--ar:16 / 10"><img src="../../assets/img/work/kolossal/reel/mission.webp" width="1440" height="900" alt="The mission statement in the sunlight zone, a jellyfish beside it" loading="lazy"><figcaption class="hud">Sunlight zone</figcaption></figure>
       <figure class="f" data-reveal style="--ar:16 / 10"><img src="../../assets/img/work/kolossal/reel/ninety.webp" width="1440" height="900" alt="A depth ruler with five of a hundred marks lit, beside the line about the unexplored ocean" loading="lazy"><figcaption class="hud">95% unexplored</figcaption></figure></div>
@@ -213,6 +218,7 @@
   document.querySelectorAll('[data-reveal]').forEach((el) => rio.observe(el));
   if (!reduce) {
     const vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.6 });
+    document.querySelectorAll('main video[data-film]').forEach((v) => { v.src = v.dataset.film + (v.clientWidth * devicePixelRatio > 900 ? '-1920' : '') + '.mp4?v=' + v.dataset.v; });   // the larger film on big or dense screens
     document.querySelectorAll('main video').forEach((v) => vio.observe(v));
   }
   // the poster wakes when the pointer is over it (the site's cover listens for cover:hover)
