@@ -85,13 +85,18 @@
   .glow canvas, .glow .pin > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .glow .copy { position: relative; z-index: 1; padding: var(--pad); padding-bottom: clamp(96px, 14vh, 140px); }
 
-  /* 4 · how it arrives: pictures open like a shutter and settle */
-  .arrive { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vh, 48px); padding-left: 0; padding-right: 0; }
-  .arrive .copy { display: grid; gap: 16px; padding: 0 var(--pad); }
-  .row { display: flex; gap: clamp(12px, 1.6vw, 22px); padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .row::-webkit-scrollbar { display: none; }
-  .shot { flex: 0 0 80vw; scroll-snap-align: center; overflow: hidden; clip-path: inset(14% 0 14% 0); transition: clip-path 1.3s var(--ease); } .shot.in { clip-path: inset(0); }
-  .shot img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transform: scale(1.14); transition: transform 1.9s var(--ease); } .shot.in img { transform: scale(1); }
-  .arrive .after { padding: 0 var(--pad); display: grid; gap: 10px; }
+  /* 4 · how it arrives: a tall section; its stage stays put while the scroll carries the three pictures across, one at a time,
+     each whole (they are landscape pictures, never cropped); the line about the blotter takes the text's place when the blotter arrives */
+  .arrive { padding: 0; height: 340vh; height: 340svh; }
+  .arrive .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: clamp(18px, 3vh, 36px); padding: 72px 0 calc(84px + env(safe-area-inset-bottom)); --w: calc(100vw - 2 * var(--pad) - 18px); }
+  .arrive .copy { display: grid; gap: 14px; padding: 0 var(--pad); }
+  .says { display: grid; align-items: start; min-height: 6.4em; } .say { grid-area: 1 / 1; display: grid; gap: 10px; align-content: start; opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .8s var(--ease); }
+  .say.on { opacity: 1; transform: none; }
+  .arrive .ticks { position: static; width: auto; }
+  .view { overflow: hidden; }
+  .row { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 22px); padding: 0 var(--pad); will-change: transform; }
+  .shot { flex: 0 0 var(--w); overflow: hidden; clip-path: inset(14% 0 14% 0); transition: clip-path 1.3s var(--ease); will-change: transform, opacity; } .shot.in { clip-path: inset(0); }
+  .shot img { width: 100%; transform: scale(1.14); transition: transform 1.9s var(--ease); } .shot.in img { transform: scale(1); }
 
   /* 5 · details */
   .details { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3vh, 36px); }
@@ -128,9 +133,11 @@
     .box1 { align-content: center; padding: 96px var(--pad) 64px 0; max-width: 560px; } .box1 .btn { width: auto; justify-self: start; min-width: 260px; }
     .stage .pa { width: 44%; height: 76%; } .stage .pb { display: block; left: 0; bottom: 0; width: 36%; height: 58%; }
     .bottle { top: 52%; width: min(40vw, 64vh); }
-    .step { left: auto; right: var(--pad); width: 34ch; bottom: clamp(60px, 12vh, 120px); } .ticks { left: auto; right: var(--pad); bottom: clamp(30px, 6vh, 60px); width: 34ch; }
+    .step { left: auto; right: var(--pad); width: 34ch; bottom: clamp(150px, 20vh, 200px); } .ticks { left: auto; right: var(--pad); bottom: clamp(118px, 16vh, 160px); width: 34ch; }   /* clear of the buy bar in the corner */
     .glow .copy { max-width: 60%; }
-    .row { overflow: visible; } .shot { flex: 1 1 0; }
+    .arrive .pin { grid-template-columns: minmax(0, 34fr) minmax(0, 66fr); align-items: center; gap: 0; padding: 96px 0 64px; --w: min(52vw, 84vh); }
+    .arrive .copy { gap: 22px; padding-right: clamp(24px, 4vw, 64px); } .says { min-height: 8em; }
+    .view { -webkit-mask-image: linear-gradient(to right, transparent, #000 5%); mask-image: linear-gradient(to right, transparent, #000 5%); } .row { padding-left: 5%; }
     .details { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }
     .close { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; } .close .frame { position: absolute; inset: 0; height: auto; }
     .close .frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(48, 32, 21, .5), rgba(48, 32, 21, 0) 34%, rgba(48, 32, 21, .15) 55%, rgba(48, 32, 21, .72)); }
@@ -139,7 +146,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; } .buy .shelf, .buy .box1 { transform: none; opacity: 1; } .glow { height: 100vh; height: 100svh; }
-    .lines > span > i, .rise, .shot, .shot img, .step { transition: none; transform: none; clip-path: none; } .rise { opacity: 1; } .shot3d > div { animation: none; }
+    .lines > span > i, .rise, .shot, .shot img, .step, .say { transition: none; transform: none; clip-path: none; }
+    .arrive { height: auto; } .arrive .pin { position: static; height: auto; padding: clamp(72px, 12vh, 140px) 0; } .view { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .say { grid-area: auto; opacity: 1; } .arrive .ticks { display: none; } .rise { opacity: 1; } .shot3d > div { animation: none; }
   }
 </style>
 </head>
@@ -198,16 +206,21 @@
   </section>
 
   <section class="s arrive" data-tone="parchment">
-    <div class="copy" data-in>
-      <h2 class="display mid lines"><span><i>Arrives</i></span><span><i><em>with care.</em></i></span></h2>
-      <p class="body rise">A cream carton printed with amber petals holds your perfume, thank-you card, and glassine-sleeved, petal-shaped paper blotter.</p>
+    <div class="pin">
+      <div class="copy" data-in>
+        <h2 class="display mid lines"><span><i>Arrives</i></span><span><i><em>with care.</em></i></span></h2>
+        <div class="says">
+          <p class="body say">A cream carton printed with amber petals holds your perfume, thank-you card, and glassine-sleeved, petal-shaped paper blotter.</p>
+          <div class="say"><p class="display small"><em>A petal in the hand.</em></p><p class="label">Try the scent on the blotter before opening the bottle.</p></div>
+        </div>
+        <div class="ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="view"><div class="row">
+        <figure class="shot" data-in><img src="assets/carton.webp" width="1536" height="1024" alt="The Poppy carton beside the bottle" loading="lazy"></figure>
+        <figure class="shot" data-in><img src="assets/unboxing.webp" width="1536" height="1024" alt="The open carton with the bottle inside" loading="lazy"></figure>
+        <figure class="shot" data-in><img src="assets/blotter.webp" width="1672" height="941" alt="The petal-shaped scent blotter sliding out of its glassine sleeve" loading="lazy"></figure>
+      </div></div>
     </div>
-    <div class="row">
-      <figure class="shot" data-in><img src="assets/carton.webp" width="1536" height="1024" alt="The Poppy carton beside the bottle" loading="lazy"></figure>
-      <figure class="shot" data-in><img src="assets/unboxing.webp" width="1536" height="1024" alt="The open carton with the bottle inside" loading="lazy"></figure>
-      <figure class="shot" data-in><img src="assets/blotter.webp" width="1672" height="941" alt="The petal-shaped scent blotter sliding out of its glassine sleeve" loading="lazy"></figure>
-    </div>
-    <div class="after" data-in><p class="display small lines"><span><i><em>A petal in the hand.</em></i></span></p><p class="label rise">Try the scent on the blotter before opening the bottle.</p></div>
   </section>
 
   <section class="s details" data-tone="paper">
@@ -256,7 +269,7 @@
   </div>
 </aside>
 
-<script src="../bloom.js?v=20261202p" defer></script>
-<script src="fx.js?v=20261202p" defer></script>
+<script src="../bloom.js?v=20261202r" defer></script>
+<script src="fx.js?v=20261202r" defer></script>
 </body>
 </html>

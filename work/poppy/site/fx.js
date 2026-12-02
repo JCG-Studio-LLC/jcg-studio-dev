@@ -2,6 +2,7 @@
    - reveals: [data-in] gets .in once it scrolls into view
    - tone: the top bar takes its colour from the section it sits over; the notes slide up over the first screen like a curtain
    - the notes scene: the scroll turns the petal sweeps in, brings the bottle up, walks top / heart / base, and sends light across the glass
+   - how it arrives: its stage stays put as well; the scroll carries the three pictures across one at a time, pausing on each
    - the bag: size and price, add to bag, the bag panel, and the buy bar that follows down the page
    - the light on paper: its stage stays put too; the scroll pulls the picture back, sends a wave of light down the cast and stirs it
    - light on the bottle (canvas[data-glass]) and on the paper (canvas[data-light]): the kit's images, lit live in WebGL */
@@ -20,9 +21,10 @@
   var tones = all('[data-tone]').filter(function(el){ return el !== document.body; });
   var scene = document.getElementById('notes'), pa = scene.querySelector('.pa'), pb = scene.querySelector('.pb');
   var bottle = scene.querySelector('.bottle'), head = scene.querySelector('.head'), steps = all('.step', scene), ticks = all('.ticks i', scene);
-  var drifts = all('[data-drift]'), buybar = document.querySelector('.buybar'), firstAdd = document.getElementById('first-add'), foot = document.querySelector('footer');
+  var drifts = all('[data-drift]'), buybar = document.querySelector('.buybar'), foot = document.querySelector('footer');
   var hero = document.getElementById('top'), sceneP = 0, ticking = false;
   var glow = document.querySelector('.glow'), glowCopy = glow.querySelector('.copy'), glowP = 0;
+  var arrive = document.querySelector('.arrive'), track = arrive.querySelector('.row'), shots = all('.shot', arrive), says = all('.say', arrive), marks = all('.ticks i', arrive);
   function update(){
     ticking = false;
     var vh = window.innerHeight, mid = vh*.5, i, r;
@@ -51,8 +53,20 @@
     r = glow.getBoundingClientRect();
     glowP = still ? .7 : clamp(-r.top/Math.max(1, r.height - vh));
     glowCopy.classList.toggle('in', still ? r.top < vh*.7 : glowP > .14);
-    // the buy bar follows once the first button is off the top, until the footer arrives
-    var shown = firstAdd.getBoundingClientRect().bottom < 0 && foot.getBoundingClientRect().top > vh*.94;
+    // how it arrives: the scroll carries the pictures across; f is which one is centred (it holds on each and eases between them)
+    r = arrive.getBoundingClientRect();
+    var a = still ? 0 : clamp(-r.top/Math.max(1, r.height - vh)), f = ease(clamp((a-.12)/.26)) + ease(clamp((a-.56)/.26));
+    if(!still){
+      track.style.transform = 'translate3d(' + (-f*(shots[1].offsetLeft - shots[0].offsetLeft)).toFixed(1) + 'px,0,0)';
+      for(i = 0; i < shots.length; i++){
+        var off = Math.min(1, Math.abs(i-f));                             // the picture in the middle is whole and bright, its neighbours stand back
+        shots[i].style.opacity = (1-.5*off).toFixed(3); shots[i].style.transform = 'scale(' + (1-.06*off).toFixed(4) + ')';
+      }
+    }
+    says[0].classList.toggle('on', still || (r.top < vh*.7 && f < 1.5)); says[1].classList.toggle('on', still || f >= 1.5);   // the blotter brings its own line
+    for(i = 0; i < marks.length; i++) marks[i].classList.toggle('on', i <= Math.round(f));
+    // the buy bar follows once the notes have covered the first screen and its button, until the footer arrives
+    var shown = scene.getBoundingClientRect().top < vh*.08 && foot.getBoundingClientRect().top > vh*.94;
     buybar.classList.toggle('show', shown); buybar.setAttribute('aria-hidden', shown ? 'false' : 'true');
     for(i = 0; i < drifts.length; i++){
       r = drifts[i].parentNode.getBoundingClientRect();
