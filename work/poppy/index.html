@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poppy — JCG Studio</title>
+<meta name="theme-color" content="#FBF5EB">
+<link rel="stylesheet" href="../../assets/css/dawn.css?v=20261020c">
+<script>document.documentElement.classList.add('js'); if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add('is-embed');</script>
+<style>
+  @font-face { font-family: 'Archivo'; src: url('../../assets/fonts/Archivo-VF.woff2') format('woff2'); font-weight: 400 700; font-stretch: 100% 125%; font-display: swap; }
+  @font-face { font-family: 'Departure Mono'; src: url('../../assets/fonts/DepartureMono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  /* the page ground is the project's paper (Poppy: paper); the ink, type, buttons and brackets are JCG's */
+  :root { --bg: #FBF5EB; --ink: #0b0c0e; --dim: rgba(11, 12, 14, .62); --line: rgba(11, 12, 14, .16); --signal: #ff5b35; --pad: clamp(16px, 1.6vw, 26px); --gap: clamp(8px, .8vw, 12px); --r: 4px; --cell: 9.6px; color-scheme: light; }
+  * { box-sizing: border-box; } html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 'Archivo', ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, p, dl, dt, dd, figure { margin: 0; padding: 0; font: inherit; } a { color: inherit; text-decoration: none; } img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+  .hud { font: 400 11px/1.3 'Departure Mono', ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; } .dim { color: var(--dim); }
+  .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left)); background: color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .brand { display: inline-flex; align-items: center; gap: var(--cell); min-height: 44px; margin-right: auto; } .brand-pixel { line-height: 0; }
+  .brand-pixel svg { display: block; height: calc(var(--cell) * 3); width: auto; fill: currentColor; overflow: visible; } .brand-pixel .neck { opacity: 0; } .brand-word svg { display: block; width: calc(var(--cell) * 5.625); height: var(--cell); overflow: visible; }
+  .links { display: none; align-items: center; gap: 4px; margin-right: 8px; font: 500 17px/1 'Archivo', sans-serif; letter-spacing: -.01em; text-transform: lowercase; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--dim); transition: color .2s; } .links a:hover, .links a[aria-current] { color: var(--ink); }
+  .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--ink); color: var(--bg); white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .btn .arr { display: inline-block; transition: transform .25s cubic-bezier(.2, .7, .2, 1); } .btn:hover .arr, .btn:focus-visible .arr { transform: translateX(4px); } .btn:active { transform: translateY(1px); }
+  .top .btn { min-height: 40px; padding: 0 14px; }
+  .ticks { position: relative; }
+  .ticks::before { --c: var(--ink); --t: 7px; content: ""; position: absolute; inset: -5px; pointer-events: none; background:
+    linear-gradient(var(--c), var(--c)) left top / var(--t) 1px no-repeat, linear-gradient(var(--c), var(--c)) left top / 1px var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / var(--t) 1px no-repeat, linear-gradient(var(--c), var(--c)) right top / 1px var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / var(--t) 1px no-repeat, linear-gradient(var(--c), var(--c)) left bottom / 1px var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / var(--t) 1px no-repeat, linear-gradient(var(--c), var(--c)) right bottom / 1px var(--t) no-repeat; }
+  .btn.ticks::before { opacity: 0; transform: scale(1.1, 1.4); transition: transform .45s cubic-bezier(.3, 1.4, .5, 1), opacity .12s linear; }
+  .btn.ticks:hover::before, .btn.ticks:focus-visible::before, .btn.ticks:active::before { opacity: 1; transform: none; }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .flap { display: inline-flex; } .flap-ch { position: relative; display: inline-block; width: 1ch; text-align: center; } .flap-ch.is-flip { animation: flap 70ms steps(2, end); }
+  .flap-ch.is-flip::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; opacity: .35; } @keyframes flap { 0% { transform: scaleY(.55); } 100% { transform: none; } }
+  main { padding: 0 max(var(--pad), env(safe-area-inset-right)) clamp(88px, 13vw, 200px) max(var(--pad), env(safe-area-inset-left)); }
+  /* the opening: the name as large as the page allows, then the sentence beside the spec panel */
+  .open { padding: clamp(28px, 5vw, 76px) 0 clamp(24px, 3vw, 44px); }
+  .open h1 { margin: 10px 0 clamp(22px, 3vw, 44px); font: 560 clamp(52px, 12.4vw, 200px)/.9 'Archivo', sans-serif; font-stretch: 118%; letter-spacing: -.045em; }
+  .open-row { display: grid; gap: clamp(22px, 3vw, 40px); align-items: end; }
+  .say { max-width: 44ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.45; text-wrap: pretty; } .say + .btn { margin-top: 22px; }
+  .spec { display: grid; border-top: 1px solid var(--line); } .spec div { display: grid; grid-template-columns: 9ch minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .spec dt { color: var(--dim); } .spec dd { font-size: 15px; line-height: 1.3; }
+  /* the slides on a mixed grid: full rows, pairs, and the posters as three upright cards */
+  .g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+  .cell { grid-column: span 12; border-radius: var(--r); overflow: hidden; box-shadow: 0 0 0 1px var(--line); background: color-mix(in srgb, var(--ink) 6%, var(--bg)); aspect-ratio: 16 / 9; } .cell.tall { aspect-ratio: 732 / 1100; }
+  .cell img { width: 100%; height: 100%; object-fit: cover; }
+  /* Poppy's own type, used only inside its live cells */
+  @font-face { font-family: 'Instrument Serif'; src: url('../../assets/fonts/poppy/InstrumentSerif-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Instrument Serif'; src: url('../../assets/fonts/poppy/InstrumentSerif-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+  /* the live cells: glass petals drawn in WebGL (bloom.js). They turn into frame when the cell scrolls in and follow a finger or the mouse */
+  .live { position: relative; background: #FBF5EB; } .live.dark { background: #302015; color: #F4E7D2; }
+  .live canvas { position: absolute; display: block; pointer-events: none; }
+  .live.hero canvas { left: 0; bottom: 0; width: 100%; height: 100%; }
+  .live .mark { position: absolute; right: 10%; top: 50%; width: 24%; height: auto; transform: translateY(-50%); object-fit: contain; }
+  .live.dark .a { right: 0; top: 0; width: 46%; height: 80%; } .live.dark .b { left: 0; bottom: 0; width: 38%; height: 64%; }
+  .live.dark .bottle { position: absolute; left: 50%; top: 53%; width: auto; height: 68%; transform: translate(-50%, -50%); object-fit: contain; }
+  .live .line { position: absolute; left: 6%; top: 9%; font: 400 clamp(26px, 4.6vw, 76px)/.98 'Instrument Serif', Georgia, serif; letter-spacing: 0; } .live .line em { font-style: italic; }
+  @media (max-width: 799px) {
+    .cell.live { aspect-ratio: 4 / 5; }
+    .live .mark { right: 8%; top: 12%; width: 40%; transform: none; }
+    .live.dark .a { width: 86%; height: 36%; } .live.dark .b { width: 72%; height: 30%; }
+    .live.dark .bottle { top: 58%; width: 62%; height: auto; } .live .line { top: 17%; font-size: 11vw; }
+  }
+  .js [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1); } .js [data-reveal].in-view { opacity: 1; transform: none; }
+  .fine { max-width: 96ch; margin-top: 14px; color: var(--dim); text-transform: none; letter-spacing: .02em; line-height: 1.5; }
+  .big { font: 560 clamp(36px, 5.9vw, 96px)/.98 'Archivo', sans-serif; font-stretch: 118%; letter-spacing: -.04em; text-wrap: balance; }
+  /* the ending stays on the page's paper (JC 2026-11-23: the night band felt "clunky and boring" here): the closing line, the
+     sunrise coming up behind it in orange (../dawn-light.js; dawn.css sets the band's height and padding), then the footer row */
+  .end-in { display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(24px, 2.6vw, 40px); padding: 0 max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left)); }
+  .end, footer { --void: var(--bg); --chrome: var(--ink); --chrome-3: var(--dim); --line-strong: color-mix(in srgb, var(--ink) 30%, transparent); --edge: var(--pad); background: var(--bg); color: var(--dim); }
+  .end { color: var(--ink); } footer { border-top: 1px solid var(--line); }
+  .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 16px var(--pad) calc(16px + env(safe-area-inset-bottom)); } footer a { color: var(--ink); } footer a:hover { color: var(--signal); }
+  /* inside the home page's case-study panel (?embed) the page shows without its own bar, closing line and footer */
+  .is-embed .top, .is-embed .end, .is-embed footer { display: none; }
+  @media (min-width: 800px) { .links { display: flex; } .open-row { grid-template-columns: minmax(0, 1fr) minmax(320px, 38%); } .c6 { grid-column: span 6; } .c4 { grid-column: span 4; } }
+  @media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; transition: none; } .btn.ticks::before { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../next/" aria-label="JCG Studio — home"><span class="brand-mark brand-pixel" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 180" width="450" height="180" aria-hidden="true" focusable="false"><rect class="neck" x="180" y="60" width="98" height="60"/><path style="--i:0" d="M78 0H102a18 18 0 0 1 18 18V102a18 18 0 0 1 -18 18H60V18a18 18 0 0 1 18 -18Z"/><path style="--i:1" d="M18 120H60V162a18 18 0 0 1 -18 18H18a18 18 0 0 1 -18 -18V138a18 18 0 0 1 18 -18Z"/><path style="--i:2" d="M153 60H195V120H153a18 18 0 0 1 -18 -18V78a18 18 0 0 1 18 -18Z"/><path style="--i:3" d="M213 0H237a18 18 0 0 1 18 18V42a18 18 0 0 1 -18 18H195V18a18 18 0 0 1 18 -18Z"/><path style="--i:4" d="M195 120H237a18 18 0 0 1 18 18V162a18 18 0 0 1 -18 18H213a18 18 0 0 1 -18 -18V120Z"/><path style="--i:5" d="M288 60H330V120H288a18 18 0 0 1 -18 -18V78a18 18 0 0 1 18 -18Z"/><path style="--i:6" d="M348 0H372a18 18 0 0 1 18 18V42a18 18 0 0 1 -18 18H330V18a18 18 0 0 1 18 -18Z"/><path style="--i:7" d="M330 120H390V162a18 18 0 0 1 -18 18H348a18 18 0 0 1 -18 -18V120Z"/><path style="--i:8" d="M405 90H435a15 15 0 0 1 15 15V105a15 15 0 0 1 -15 15H390V105a15 15 0 0 1 15 -15Z"/></svg></span><span class="brand-word" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 8" width="67.5" height="12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"><g transform="translate(0 0)" stroke-linejoin="round"><path d="M4.5 2V1.75A1.25 1.25 0 0 0 3.25 0.5H1.75A1.25 1.25 0 0 0 0.5 1.75V2.25A1.25 1.25 0 0 0 1.75 3.5H3.25A1.25 1.25 0 0 1 4.5 4.75V6.25A1.25 1.25 0 0 1 3.25 7.5H1.75A1.25 1.25 0 0 1 0.5 6.25V6"/></g><g transform="translate(8 0)" stroke-linejoin="miter"><path d="M0 .5H5M2.5 .5V8"/></g><g transform="translate(16 0)" stroke-linejoin="round"><path d="M.5 0V6.25A1.25 1.25 0 0 0 1.75 7.5H3.25A1.25 1.25 0 0 0 4.5 6.25V0"/></g><g transform="translate(24 0)" stroke-linejoin="miter"><path d="M.5 .5H3.25A1.25 1.25 0 0 1 4.5 1.75V6.25A1.25 1.25 0 0 1 3.25 7.5H.5Z"/></g><g transform="translate(32 0)" stroke-linejoin="miter"><path d="M0 .5H5M2.5 .5V7.5M0 7.5H5"/></g><g transform="translate(40 0)" stroke-linejoin="round"><path d="M1.75 .5H3.25A1.25 1.25 0 0 1 4.5 1.75V6.25A1.25 1.25 0 0 1 3.25 7.5H1.75A1.25 1.25 0 0 1 0.5 6.25V1.75A1.25 1.25 0 0 1 1.75 0.5Z"/></g></svg></span></a>
+  <nav class="links" aria-label="Main"><a href="../all/" aria-current="page">Work</a><a href="../../next/#about">About</a></nav>
+  <a class="btn hud ticks" data-flap href="mailto:hello@jcg.studio"><span class="flap">Work with me</span> <span class="arr" aria-hidden="true">→</span></a>
+</header>
+<main>
+  <section class="open">
+    <p class="hud dim">Concept · 2026</p>
+    <h1>Poppy</h1>
+    <div class="open-row">
+      <div><p class="say">Poppy is a fragrance brand I made as a studio concept, starting from California poppies I photographed in 2017. It has a logo, a bottle, packaging and launch layouts, and glass petals that I built in code.</p><a class="btn hud ticks" data-flap href="site/"><span class="flap">Open the product page</span> <span class="arr" aria-hidden="true">→</span></a></div>
+      <dl class="spec"><div><dt class="hud">Role</dt><dd>Brand design and build</dd></div><div><dt class="hud">Services</dt><dd>Brand, packaging, web</dd></div><div><dt class="hud">Outcome</dt><dd>Studio concept, not for sale</dd></div><div><dt class="hud">Year</dt><dd>2026</dd></div></dl>
+    </div>
+  </section>
+  <div class="g">
+    <figure class="cell c12 live hero" data-reveal role="img" aria-label="Glass poppy petals turning into view beside the Poppy logo"><canvas data-bloom="bl" data-seed="0"></canvas><img class="mark" src="../../assets/img/work/poppy/logo-gold.svg?v=20261202m" width="905" height="747" alt=""></figure>
+    <figure class="cell c12" data-reveal role="img" aria-label="The Poppy logo: an outlined poppy flower over the lowercase word poppy"><img src="../../assets/img/work/poppy/02-logo-1920.webp?v=20261202m" srcset="../../assets/img/work/poppy/02-logo-1920.webp?v=20261202m 1920w, ../../assets/img/work/poppy/02-logo-960.webp?v=20261202m 960w" sizes="100.0vw" width="1920" height="1080" alt="" decoding="async"></figure>
+    <figure class="cell c6" data-reveal role="img" aria-label="The logo in dimensional gold, in charcoal on paper, and in parchment on orange"><img src="../../assets/img/work/poppy/03-finishes-1920.webp?v=20261202m" srcset="../../assets/img/work/poppy/03-finishes-1920.webp?v=20261202m 1920w, ../../assets/img/work/poppy/03-finishes-960.webp?v=20261202m 960w" sizes="(max-width: 799px) 100.0vw, 50.0vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="cell c6" data-reveal role="img" aria-label="The palette as bands: cream parchment, charcoal, poppy orange and molten gold"><img src="../../assets/img/work/poppy/05-colour-1920.webp?v=20261202m" srcset="../../assets/img/work/poppy/05-colour-1920.webp?v=20261202m 1920w, ../../assets/img/work/poppy/05-colour-960.webp?v=20261202m 960w" sizes="(max-width: 799px) 100.0vw, 50.0vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="cell c12" data-reveal role="img" aria-label="The typefaces: Instrument Serif for display and Archivo for text"><img src="../../assets/img/work/poppy/06-type-1920.webp?v=20261202m" srcset="../../assets/img/work/poppy/06-type-1920.webp?v=20261202m 1920w, ../../assets/img/work/poppy/06-type-960.webp?v=20261202m 960w" sizes="100.0vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="cell c12" data-reveal role="img" aria-label="Amber light cast through a glass petal onto paper, with the line Light, bottled."><img src="../../assets/img/work/poppy/08-light-1920.webp?v=20261202m" srcset="../../assets/img/work/poppy/08-light-1920.webp?v=20261202m 1920w, ../../assets/img/work/poppy/08-light-960.webp?v=20261202m 960w" sizes="100.0vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="cell c12" data-reveal role="img" aria-label="The Poppy bottle, amber glass shaped like an open poppy, on a rock in a poppy field"><img src="../../assets/img/work/poppy/09-bottle-1920.webp?v=20261202m" srcset="../../assets/img/work/poppy/09-bottle-1920.webp?v=20261202m 1920w, ../../assets/img/work/poppy/09-bottle-960.webp?v=20261202m 960w" sizes="100.0vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="cell c6" data-reveal role="img" aria-label="The Poppy bottle on its own"><img src="../../assets/img/work/poppy/10-product-1920.webp?v=20261202m" srcset="../../assets/img/work/poppy/10-product-1920.webp?v=20261202m 1920w, ../../assets/img/work/poppy/10-product-960.webp?v=20261202m 960w" sizes="(max-width: 799px) 100.0vw, 50.0vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="cell c6" data-reveal role="img" aria-label="The carton beside the bottle"><img src="../../assets/img/work/poppy/12-packaging-1920.webp?v=20261202m" srcset="../../assets/img/work/poppy/12-packaging-1920.webp?v=20261202m 1920w, ../../assets/img/work/poppy/12-packaging-960.webp?v=20261202m 960w" sizes="(max-width: 799px) 100.0vw, 50.0vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="cell c12 live dark" data-reveal role="img" aria-label="The Poppy bottle between two sweeps of glass petals, with the line Petals, cast in light."><canvas class="a" data-bloom="tr" data-seed="1"></canvas><canvas class="b" data-bloom="bl" data-seed="2"></canvas><img class="bottle" src="../../assets/img/work/poppy/bottle.webp?v=20261202m" width="1287" height="1209" alt="" loading="lazy" decoding="async"><p class="line">Petals,<br><em>cast in light.</em></p></figure>
+    <figure class="cell c12" data-reveal role="img" aria-label="The open carton with the bottle inside"><img src="../../assets/img/work/poppy/13-unboxing-1920.webp?v=20261202m" srcset="../../assets/img/work/poppy/13-unboxing-1920.webp?v=20261202m 1920w, ../../assets/img/work/poppy/13-unboxing-960.webp?v=20261202m 960w" sizes="100.0vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="cell c6" data-reveal role="img" aria-label="The carton front and back"><img src="../../assets/img/work/poppy/14-carton-1920.webp?v=20261202m" srcset="../../assets/img/work/poppy/14-carton-1920.webp?v=20261202m 1920w, ../../assets/img/work/poppy/14-carton-960.webp?v=20261202m 960w" sizes="(max-width: 799px) 100.0vw, 50.0vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="cell c6" data-reveal role="img" aria-label="The gift bag and the thank-you card"><img src="../../assets/img/work/poppy/15-bag-card-1920.webp?v=20261202m" srcset="../../assets/img/work/poppy/15-bag-card-1920.webp?v=20261202m 1920w, ../../assets/img/work/poppy/15-bag-card-960.webp?v=20261202m 960w" sizes="(max-width: 799px) 100.0vw, 50.0vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="cell c12" data-reveal role="img" aria-label="The petal-shaped scent blotter and its glassine sleeve"><img src="../../assets/img/work/poppy/16-blotter-1920.webp?v=20261202m" srcset="../../assets/img/work/poppy/16-blotter-1920.webp?v=20261202m 1920w, ../../assets/img/work/poppy/16-blotter-960.webp?v=20261202m 960w" sizes="100.0vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="cell c6" data-reveal role="img" aria-label="A feed post and a story"><img src="../../assets/img/work/poppy/17-social-1920.webp?v=20261202m" srcset="../../assets/img/work/poppy/17-social-1920.webp?v=20261202m 1920w, ../../assets/img/work/poppy/17-social-960.webp?v=20261202m 960w" sizes="(max-width: 799px) 100.0vw, 50.0vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="cell c6" data-reveal role="img" aria-label="The fragrance landing page"><img src="../../assets/img/work/poppy/18-web-1920.webp?v=20261202m" srcset="../../assets/img/work/poppy/18-web-1920.webp?v=20261202m 1920w, ../../assets/img/work/poppy/18-web-960.webp?v=20261202m 960w" sizes="(max-width: 799px) 100.0vw, 50.0vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></figure>
+  </div>
+  <p class="hud fine">Poppy is a JCG Studio concept, not a client or a product for sale. Its imagery was made with AI image tools; the petals are drawn live in code.</p>
+</main>
+<section class="dawn dawn-close end" data-dawn data-rise="scroll" data-x=".5" aria-label="Work with me">
+  <div class="end-in"><p class="big">Tell me what you’re working on.</p><a class="btn hud ticks" data-flap href="mailto:hello@jcg.studio"><span class="flap">Work with me</span> <span class="arr" aria-hidden="true">→</span></a></div>
+</section>
+<footer class="hud">
+  <div class="foot-row"><a href="mailto:hello@jcg.studio">hello@jcg.studio</a><span>By JCG Studio · Colorado Springs</span><span>2026</span></div>
+</footer>
+<script type="module">
+  import { initSplitFlap } from '../../assets/js/splitflap.js'; initSplitFlap();
+  if (!document.documentElement.classList.contains('is-embed')) import('../dawn-light.js?v=20261123a');
+</script>
+<script>
+(() => { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' }); document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el)); })();
+</script>
+<script src="bloom.js?v=20261202m" defer></script>
+</body>
+</html>

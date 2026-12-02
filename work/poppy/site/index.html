@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poppy Eau de Parfum</title>
+<meta name="theme-color" content="#FBF5EB">
+<link rel="icon" href="assets/logo-charcoal.svg" type="image/svg+xml">
+<link rel="preload" href="assets/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: 'Instrument Serif'; src: url('assets/InstrumentSerif-Regular.woff2') format('woff2'); font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Instrument Serif'; src: url('assets/InstrumentSerif-Italic.woff2') format('woff2'); font-style: italic; font-display: swap; }
+  @font-face { font-family: 'Archivo'; src: url('assets/Archivo-VF.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+  :root { --paper: #FBF5EB; --parchment: #F4E7D2; --panel: #E8D6B6; --charcoal: #302015; --orange: #CE4909; --gold: #C89143;
+          --pad: clamp(22px, 5vw, 72px); --ease: cubic-bezier(.2, .7, .1, 1); --line: rgba(48, 32, 21, .18); }
+  * { box-sizing: border-box; } html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--charcoal); font: 400 17px/1.5 'Archivo', Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  /* every section carries its own ground; body[data-tone] only tells the top bar what it is sitting over */
+  section[data-tone="paper"] { background: var(--paper); } section[data-tone="parchment"] { background: var(--parchment); } section[data-tone="charcoal"], section[data-tone="field"] { background: var(--charcoal); }
+  h1, h2, p, figure, ul { margin: 0; padding: 0; } ul { list-style: none; } a { color: inherit; text-decoration: none; } img { display: block; max-width: 100%; height: auto; }
+  canvas { display: block; } button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+  /* three text styles: the label, the display line, the body line */
+  .label { font: 500 clamp(10px, 1.1vw, 13px)/1.2 'Archivo', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+  .display { font: 400 clamp(54px, 10vw, 150px)/.92 'Instrument Serif', Georgia, serif; letter-spacing: -.01em; } .display em { font-style: italic; }
+  .display.mid { font-size: clamp(40px, 6.6vw, 100px); line-height: .96; } .display.small { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.02; }
+  .body { font-size: clamp(16px, 1.35vw, 20px); line-height: 1.45; max-width: 34ch; }
+
+  .lines > span { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+  .lines > span > i { display: block; font-style: inherit; transform: translateY(112%); transition: transform 1.1s var(--ease); }
+  .lines > span:nth-child(2) > i { transition-delay: .09s; } .lines > span:nth-child(3) > i { transition-delay: .18s; }
+  .in .lines > span > i, .lines.in > span > i { transform: none; }
+  .rise { opacity: 0; transform: translateY(18px); transition: opacity .9s ease .3s, transform 1s var(--ease) .3s; }
+  .rise.late { transition-delay: .5s; } .rise.later { transition-delay: .65s; } .in .rise, .rise.in { opacity: 1; transform: none; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 54px; padding: 0 28px; white-space: nowrap; background: var(--charcoal); color: var(--parchment); font: 500 15px/1 'Archivo', sans-serif; letter-spacing: .02em; transition: background-color .3s, color .3s; }
+  .btn:hover, .btn:active, .btn.done { background: var(--orange); } .btn.pale { background: var(--parchment); color: var(--charcoal); } .btn.pale:hover, .btn.pale:active, .btn.pale.done { background: var(--gold); }
+
+  .bar { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; height: 64px; padding: env(safe-area-inset-top) var(--pad) 0; color: var(--charcoal); transition: color .6s; pointer-events: none; }
+  .bar > * { pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; }
+  .bar .mark { position: relative; width: 58px; height: 48px; } .bar .mark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .6s; }
+  .bar .mark .on-dark { opacity: 0; }
+  body[data-tone="charcoal"] .bar, body[data-tone="field"] .bar { color: var(--parchment); }
+  body[data-tone="charcoal"] .bar .on-dark, body[data-tone="field"] .bar .on-dark { opacity: 1; } body[data-tone="charcoal"] .bar .on-light, body[data-tone="field"] .bar .on-light { opacity: 0; }
+  .bag-open { gap: .5em; } .bag-open b { font-weight: 500; display: inline-block; min-width: 1.2em; transition: transform .5s var(--ease); } .bag-open.bump b { transform: scale(1.5); }
+
+  .s { position: relative; z-index: 1; padding: clamp(72px, 12vh, 140px) var(--pad); }
+
+  /* 1 · the product: the bottle on its petals, and everything needed to buy it */
+  /* the first screen stays where it is while the notes slide up over it like a curtain; as it is covered it eases back */
+  .buy { position: sticky; top: var(--hero-top, 0px); z-index: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; min-height: 100svh; }
+  .buy .shelf, .buy .box1 { transform: translateY(calc(var(--cover, 0) * -5vh)) scale(calc(1 - var(--cover, 0) * .05)); opacity: calc(1 - var(--cover, 0) * .55); transform-origin: 50% 40%; }
+  .shelf { position: relative; height: 50vh; height: 50svh; overflow: hidden; }
+  .shelf canvas[data-bloom] { position: absolute; left: 0; bottom: 0; width: 82%; height: 64%; pointer-events: none; }      /* the petals stay low, the bottle stands clear on the paper */
+  .shot3d { position: absolute; left: 50%; top: 56%; width: min(66vw, 44vh); aspect-ratio: 1287 / 1209; transform: translate(-50%, -50%); }
+  .shot3d::before { content: ""; position: absolute; left: 16%; right: 16%; bottom: -5%; height: 12%; background: radial-gradient(closest-side, rgba(150, 62, 6, .34), rgba(150, 62, 6, 0)); filter: blur(5px); }   /* the bottle's shadow on the paper */
+  .shot3d > div { position: absolute; inset: 0; animation: float 7s ease-in-out infinite alternate; }
+  .shot3d canvas, .shot3d img { position: absolute; inset: 0; width: 100%; height: 100%; } .gl > img { visibility: hidden; }
+  @keyframes float { from { transform: translateY(-1.2%) rotate(-.6deg); } to { transform: translateY(1.2%) rotate(.6deg); } }
+  .box1 { display: grid; align-content: start; gap: clamp(14px, 2vh, 22px); padding: clamp(18px, 3vh, 30px) var(--pad) clamp(40px, 6vh, 64px); }
+  .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .sizes { display: flex; gap: 8px; } .sizes button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); transition: background-color .25s, color .25s, border-color .25s; }
+  .sizes button[aria-pressed="true"] { background: var(--charcoal); color: var(--parchment); border-color: var(--charcoal); }
+  .box1 .btn { width: 100%; } .perks { display: grid; gap: 6px; opacity: .7; } .perks .label { text-transform: none; letter-spacing: .02em; }
+
+  /* 2 · the notes: a tall section whose stage stays put while the scroll turns the petals and walks down the notes */
+  .scene { height: 380vh; height: 380svh; padding: 0; color: var(--parchment); box-shadow: 0 -24px 60px rgba(48, 32, 21, calc(var(--cover, 0) * .3)); }   /* its shadow only shows once it is over the first screen */
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .stage canvas[data-bloom] { position: absolute; pointer-events: none; }
+  .stage::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 110px; background: linear-gradient(rgba(48, 32, 21, .82), rgba(48, 32, 21, 0)); pointer-events: none; }   /* keeps the bar readable over the petals */
+  .stage .pa { right: 0; top: 0; width: 92%; height: 34%; } .stage .pb { display: none; }
+  .bottle { position: absolute; left: 50%; top: 48%; width: min(68vw, 46vh); aspect-ratio: 1287 / 1209; transform: translate(-50%, -50%); will-change: transform, opacity; opacity: 0; }
+  .bottle canvas, .bottle img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage .head { position: absolute; left: var(--pad); top: clamp(86px, 13vh, 140px); }
+  .step { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(96px, 15vh, 150px); display: grid; gap: 12px; opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .8s var(--ease); pointer-events: none; }
+  .step.on { opacity: 1; transform: none; } .step .body { max-width: 30ch; opacity: .82; }
+  .ticks { position: absolute; left: var(--pad); bottom: clamp(60px, 10vh, 100px); display: flex; gap: 8px; } .ticks i { width: 28px; height: 2px; background: currentColor; opacity: .25; transition: opacity .4s; } .ticks i.on { opacity: 1; }
+
+  /* 3 · light on paper */
+  .glow { padding: 0; min-height: 100vh; min-height: 100svh; overflow: hidden; display: flex; align-items: flex-end; }
+  .glow canvas, .glow > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .glow .copy { position: relative; z-index: 1; padding: var(--pad); padding-bottom: clamp(96px, 14vh, 140px); }
+
+  /* 4 · how it arrives: pictures open like a shutter and settle */
+  .arrive { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vh, 48px); padding-left: 0; padding-right: 0; }
+  .arrive .copy { display: grid; gap: 16px; padding: 0 var(--pad); }
+  .row { display: flex; gap: clamp(12px, 1.6vw, 22px); padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .row::-webkit-scrollbar { display: none; }
+  .shot { flex: 0 0 80vw; scroll-snap-align: center; overflow: hidden; clip-path: inset(14% 0 14% 0); transition: clip-path 1.3s var(--ease); } .shot.in { clip-path: inset(0); }
+  .shot img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transform: scale(1.14); transition: transform 1.9s var(--ease); } .shot.in img { transform: scale(1); }
+  .arrive .after { padding: 0 var(--pad); display: grid; gap: 10px; }
+
+  /* 5 · details */
+  .details { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3vh, 36px); }
+  .details details { border-top: 1px solid var(--line); } .details details:last-of-type { border-bottom: 1px solid var(--line); }
+  .details summary { display: flex; align-items: center; justify-content: space-between; min-height: 64px; cursor: pointer; list-style: none; } .details summary::-webkit-details-marker { display: none; }
+  .details summary::after { content: "+"; font: 400 26px/1 'Instrument Serif', serif; transition: transform .4s var(--ease); } .details details[open] summary::after { transform: rotate(45deg); }
+  .details details .body { padding: 0 0 22px; max-width: 46ch; }
+
+  /* 6 · the close. phones: the photograph, then the line under it on charcoal; wide screens: the line over the photograph */
+  .close { padding: 0; overflow: hidden; color: var(--parchment); }
+  .close .frame { position: relative; height: 60vh; height: 60svh; overflow: hidden; }
+  .close .bg { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; will-change: transform; }
+  .close .copy { position: relative; z-index: 1; display: grid; gap: clamp(20px, 3vh, 34px); justify-items: start; padding: clamp(40px, 7vh, 72px) var(--pad) clamp(110px, 16vh, 150px); }
+  footer { position: relative; z-index: 1; background: var(--charcoal); color: var(--parchment); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding: 26px var(--pad) calc(96px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(244, 231, 210, .16); }
+  footer img { width: 64px; } footer .fine { opacity: .6; text-transform: none; letter-spacing: .02em; }
+
+  /* the buy bar that follows once the first button has scrolled away, and the bag */
+  .buybar { position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom)); background: var(--paper); color: var(--charcoal); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .6s var(--ease); }
+  .buybar.show { transform: none; } .buybar .what { display: grid; gap: 4px; min-width: 0; } .buybar .what .name { font: 400 22px/1 'Instrument Serif', serif; white-space: nowrap; }
+  .buybar .btn { min-height: 48px; padding: 0 22px; }
+  .bag { position: fixed; z-index: 30; right: 0; top: 0; bottom: 0; width: min(420px, 100%); display: grid; grid-template-rows: auto 1fr auto; gap: 18px; padding: calc(22px + env(safe-area-inset-top)) var(--pad) calc(22px + env(safe-area-inset-bottom)); background: var(--paper); color: var(--charcoal); transform: translateX(104%); transition: transform .7s var(--ease); box-shadow: -30px 0 60px rgba(48, 32, 21, .0); }
+  .bag.open { transform: none; box-shadow: -30px 0 60px rgba(48, 32, 21, .22); }
+  .bag header { display: flex; align-items: center; justify-content: space-between; min-height: 44px; } .bag header button { min-height: 44px; }
+  .bag .item { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); align-self: start; }
+  .bag .item img { background: var(--parchment); padding: 8px; } .bag .item .name { font: 400 26px/1 'Instrument Serif', serif; margin-bottom: 8px; }
+  .bag .item .meta { display: flex; justify-content: space-between; gap: 10px; } .bag .item button { margin-top: 10px; border-bottom: 1px solid currentColor; }
+  .bag .empty { align-self: start; padding-top: 16px; border-top: 1px solid var(--line); } .bag .sum { display: grid; gap: 14px; } .bag .sum .meta { display: flex; justify-content: space-between; }
+  .bag .sum .btn { width: 100%; } .bag .note { opacity: 0; transition: opacity .4s; text-transform: none; letter-spacing: .02em; } .bag .note.on { opacity: .7; }
+  [hidden] { display: none !important; }
+
+  @media (min-width: 900px) {
+    .buy { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .shelf { height: 100vh; height: 100svh; }
+    .shot3d { top: 50%; width: min(38vw, 60vh); } .shelf canvas[data-bloom] { width: 74%; height: 70%; }
+    .box1 { align-content: center; padding: 96px var(--pad) 64px 0; max-width: 560px; } .box1 .btn { width: auto; justify-self: start; min-width: 260px; }
+    .stage .pa { width: 44%; height: 76%; } .stage .pb { display: block; left: 0; bottom: 0; width: 36%; height: 58%; }
+    .bottle { top: 52%; width: min(40vw, 64vh); }
+    .step { left: auto; right: var(--pad); width: 34ch; bottom: clamp(60px, 12vh, 120px); } .ticks { left: auto; right: var(--pad); bottom: clamp(30px, 6vh, 60px); width: 34ch; }
+    .glow .copy { max-width: 60%; }
+    .row { overflow: visible; } .shot { flex: 1 1 0; }
+    .details { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }
+    .close { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; } .close .frame { position: absolute; inset: 0; height: auto; }
+    .close .frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(48, 32, 21, .5), rgba(48, 32, 21, 0) 34%, rgba(48, 32, 21, .15) 55%, rgba(48, 32, 21, .72)); }
+    .buybar { left: auto; right: var(--pad); bottom: 22px; width: 440px; border: 1px solid var(--line); padding: 10px 10px 10px 20px; transform: translateY(160%); }
+    footer { padding-bottom: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; } .buy .shelf, .buy .box1 { transform: none; opacity: 1; }
+    .lines > span > i, .rise, .shot, .shot img, .step { transition: none; transform: none; clip-path: none; } .rise { opacity: 1; } .shot3d > div { animation: none; }
+  }
+</style>
+</head>
+<body data-tone="paper">
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Poppy"><img class="on-light" src="assets/logo-charcoal.svg" alt=""><img class="on-dark" src="assets/logo-parchment.svg" alt=""></a>
+  <button class="bag-open label" type="button" aria-haspopup="dialog" aria-controls="bag">Bag <b data-count>0</b></button>
+</header>
+
+<main>
+  <section class="s buy" id="top" data-tone="paper" data-in>
+    <div class="shelf">
+      <canvas data-bloom="bl" data-seed="0" data-scrub="view"></canvas>
+      <div class="shot3d"><div><img src="assets/bottle.webp" width="1287" height="1209" alt="Poppy Eau de Parfum: an amber glass bottle shaped like an open poppy, with a gold seed-pod cap"><canvas data-glass="assets/bottle.webp"></canvas></div></div>
+    </div>
+    <div class="box1">
+      <p class="label rise">Poppy · Eau de Parfum</p>
+      <h1 class="display lines"><span><i>Light,</i></span><span><i><em>bottled.</em></i></span></h1>
+      <p class="body rise">California poppies, reimagined in luminous amber glass.</p>
+      <div class="price-row rise late">
+        <p class="display small" data-price>$165</p>
+        <div class="sizes" role="group" aria-label="Size">
+          <button class="label" type="button" data-size="50 ml" data-cost="165" aria-pressed="true">50 ml</button>
+          <button class="label" type="button" data-size="100 ml" data-cost="245" aria-pressed="false">100 ml</button>
+        </div>
+      </div>
+      <button class="btn rise late" type="button" data-add id="first-add">Add to bag</button>
+      <div class="perks rise later">
+        <p class="label">A scent blotter comes with every order.</p>
+        <p class="label">Complimentary shipping and returns in the United States.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s scene" id="notes" data-tone="charcoal">
+    <div class="stage">
+      <canvas class="pa" data-bloom="tr" data-seed="1"></canvas>
+      <canvas class="pb" data-bloom="bl" data-seed="2"></canvas>
+      <div class="bottle"><img src="assets/bottle.webp" width="1287" height="1209" alt=""><canvas data-glass="assets/bottle.webp"></canvas></div>
+      <div class="head" data-from=".08"><h2 class="display mid lines"><span><i>Petals,</i></span><span><i><em>cast in light.</em></i></span></h2></div>
+      <div class="step" data-from=".26" data-to=".50"><p class="label">The notes · Top</p><p class="display small">Bergamot, mandarin, pink pepper</p><p class="body">Bright citrus opens with a fine thread of spice.</p></div>
+      <div class="step" data-from=".50" data-to=".74"><p class="label">The notes · Heart</p><p class="display small">Poppy accord, iris, jasmine</p><p class="body">Soft florals unfold around a powdery center.</p></div>
+      <div class="step" data-from=".74" data-to="1.1"><p class="label">The notes · Base</p><p class="display small">Amber, sandalwood, benzoin</p><p class="body">Warm amber settles into smooth wood and gentle sweetness.</p></div>
+      <div class="ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="s glow" data-tone="paper" data-in>
+    <img src="assets/light.webp" width="1536" height="1024" alt="Amber light cast through a glass petal onto paper" loading="lazy">
+    <canvas data-light="assets/light.webp"></canvas>
+    <div class="copy"><p class="display mid lines"><span><i>Amber glass catches</i></span><span><i>the last light at the</i></span><span><i>edge of the field.</i></span></p></div>
+  </section>
+
+  <section class="s arrive" data-tone="parchment">
+    <div class="copy" data-in>
+      <h2 class="display mid lines"><span><i>Arrives</i></span><span><i><em>with care.</em></i></span></h2>
+      <p class="body rise">A cream carton printed with amber petals holds your perfume, thank-you card, and glassine-sleeved, petal-shaped paper blotter.</p>
+    </div>
+    <div class="row">
+      <figure class="shot" data-in><img src="assets/carton.webp" width="1536" height="1024" alt="The Poppy carton beside the bottle" loading="lazy"></figure>
+      <figure class="shot" data-in><img src="assets/unboxing.webp" width="1536" height="1024" alt="The open carton with the bottle inside" loading="lazy"></figure>
+      <figure class="shot" data-in><img src="assets/blotter.webp" width="1672" height="941" alt="The petal-shaped scent blotter sliding out of its glassine sleeve" loading="lazy"></figure>
+    </div>
+    <div class="after" data-in><p class="display small lines"><span><i><em>A petal in the hand.</em></i></span></p><p class="label rise">A scent blotter comes with every order.</p></div>
+  </section>
+
+  <section class="s details" data-tone="paper">
+    <h2 class="display mid lines" data-in><span><i>Poppy</i></span><span><i><em>Eau de Parfum</em></i></span></h2>
+    <div>
+      <details open><summary class="label">Size</summary><p class="body">Eau de parfum. Choose 50 ml / 1.7 fl oz for $165 or 100 ml / 3.4 fl oz for $245.</p></details>
+      <details><summary class="label">The bottle</summary><p class="body">Amber glass shaped like an open poppy, finished with a gold cap shaped like a poppy seed pod.</p></details>
+      <details><summary class="label">How to wear</summary><p class="body">Mist onto wrists and neck. Let the fragrance settle on skin without rubbing.</p></details>
+      <details><summary class="label">Shipping and returns</summary><p class="body">Complimentary shipping and returns in the United States.</p></details>
+    </div>
+  </section>
+
+  <section class="s close" data-tone="field">
+    <div class="frame"><img class="bg" data-drift=".1" src="assets/field.webp" width="1672" height="941" alt="The Poppy bottle on a rock in a field of California poppies" loading="lazy"></div>
+    <div class="copy" data-in>
+      <h2 class="display mid lines"><span><i>A poppy opens</i></span><span><i><em>in the last light.</em></i></span></h2>
+      <button class="btn pale rise" type="button" data-add>Add to bag</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/logo-parchment.svg" alt="Poppy">
+  <span class="label">Poppy Fragrance</span>
+  <span class="label fine">A concept by JCG Studio. Imagery made with AI image tools.</span>
+</footer>
+
+<div class="buybar" aria-hidden="true">
+  <div class="what"><span class="name">Poppy Eau de Parfum</span><span class="label"><span data-size-out>50 ml</span> · <span data-price>$165</span></span></div>
+  <button class="btn" type="button" data-add>Add to bag</button>
+</div>
+
+<aside class="bag" id="bag" role="dialog" aria-label="Bag" aria-hidden="true">
+  <header><span class="label">Bag <span data-count>0</span></span><button class="label bag-close" type="button">Close</button></header>
+  <p class="label empty" data-empty>Your bag is empty.</p>
+  <div class="item" data-item hidden>
+    <img src="assets/bottle.webp" alt="">
+    <div><p class="name">Poppy Eau de Parfum</p><p class="label meta"><span data-lines></span><span data-total></span></p><button class="label" type="button" data-remove>Remove</button></div>
+  </div>
+  <div class="sum" data-sum hidden>
+    <p class="label meta"><span>Subtotal</span><span data-total></span></p>
+    <button class="btn" type="button" data-checkout>Checkout</button>
+    <p class="label note" data-note>This page is a concept. Checkout is not live.</p>
+  </div>
+</aside>
+
+<script src="../bloom.js?v=20261202k" defer></script>
+<script src="fx.js?v=20261202k" defer></script>
+</body>
+</html>
