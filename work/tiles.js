@@ -31,7 +31,7 @@ if (cards.length) {
   let garden = false, world = false;
   const ready = await Promise.all(cards.map(async (card) => {
     try {
-      const t = await import(`./${card.dataset.tile}/tile.js?v=20261125m`);
+      const t = await import(`./${card.dataset.tile}/tile.js?v=20261202a`);
       const box = document.createElement('div'); box.className = 'tl'; box.setAttribute('aria-hidden', 'true');
       box.innerHTML = t.html.replaceAll('@R@', ROOT); card.appendChild(box); garden ||= !!t.garden; world ||= !!t.world;
       if (t.css) document.head.insertAdjacentHTML('beforeend', `<style>${t.css}</style>`);
