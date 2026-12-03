@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nooken · Hyperloop (concept)</title>
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --night: #000000; --linen: #F4F4F1; --brass: #B4B8BD; --pad: clamp(20px, 4vw, 56px);
+          --ease: cubic-bezier(.2, .7, .1, 1); --hair: rgba(255, 255, 255, .28); }
+  * { box-sizing: border-box; } html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--night); color: var(--linen); font: 400 16px/1.45 'Barlow', 'DIN Alternate', 'Helvetica Neue', Arial, sans-serif;
+         -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  h1, p { margin: 0; } a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; text-align: left; }
+
+  /* three text styles: the label, the display line, the body line */
+  .label { font: 500 clamp(11px, .95vw, 13px)/1.2 'Barlow', 'DIN Alternate', sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+  .display { font: 500 clamp(34px, 4.6vw, 74px)/1.02 'Barlow', 'DIN Alternate', sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+  .display.small { font-size: clamp(28px, 2.6vw, 40px); line-height: 1; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+  .body { font-size: clamp(15px, 1.2vw, 18px); line-height: 1.4; max-width: 30ch; }
+
+  /* the trip: a tall track, a stage that stays put, everything on the stage fixed in place while the picture moves */
+  .trip { position: relative; }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--night); }
+  #zoom { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
+  .ready #zoom { opacity: 1; }
+  .scrim { position: absolute; inset: 0; pointer-events: none;
+           background: radial-gradient(120% 90% at 0% 100%, rgba(0, 0, 0, .82) 0%, rgba(0, 0, 0, .5) 38%, rgba(0, 0, 0, 0) 68%),
+                       linear-gradient(to top, rgba(0, 0, 0, .7) 0%, rgba(0, 0, 0, .25) 26%, rgba(0, 0, 0, 0) 48%),
+                       linear-gradient(to bottom, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, 0) 22%); }
+  .hud { position: absolute; left: 0; right: 0; top: 0; height: 100vh; height: 100svh; padding: var(--pad);
+         padding-top: max(var(--pad), env(safe-area-inset-top)); padding-bottom: max(var(--pad), env(safe-area-inset-bottom));
+         display: grid; grid-template-rows: auto 1fr auto; pointer-events: none; }
+  .hud > * { pointer-events: auto; }
+
+  .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .mark { grid-column: 2; font: 600 clamp(15px, 1.4vw, 19px)/1 'Barlow', 'DIN Alternate', sans-serif; letter-spacing: .5em; text-transform: uppercase; padding-left: .5em; }
+  .cta { grid-column: 3; justify-self: end; padding: 12px 18px; border: 1px solid var(--linen); border-radius: 0; color: var(--linen);
+         transition: background .3s ease, color .3s ease; }
+  .cta:hover { background: var(--linen); color: var(--night); }
+
+  .foot { grid-row: 3; display: grid; grid-template-columns: 1fr auto; gap: clamp(16px, 3vw, 40px); align-items: end; }
+  .say .label { color: var(--brass); margin-bottom: clamp(12px, 1.4vw, 20px); display: flex; gap: .9em; align-items: center; }
+  .say .label::before { content: ''; width: clamp(22px, 3vw, 44px); height: 1px; background: var(--brass); }
+  .say { text-shadow: 0 1px 28px rgba(0, 0, 0, .55); }
+  .say .body { margin-top: clamp(14px, 1.6vw, 24px); opacity: .92; }
+  .swap { transition: opacity .28s ease, transform .5s var(--ease); }
+  .swap.out { opacity: 0; transform: translateY(6px); }
+
+  .side { display: flex; gap: 12px; align-items: stretch; }
+  .next, .clock { background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+                  border: 1px solid var(--hair); border-radius: 0; }
+  .next { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 8px 16px 8px 8px; min-width: 232px;
+          transition: border-color .3s ease, opacity .4s ease; }
+  .next:hover { border-color: var(--linen); }
+  .next.gone { display: none; }
+  /* Day / Evening / Night: only in a room that has other light to show */
+  .modes { display: flex; background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--hair); }
+  .modes.gone { display: none; }
+  .modes button { min-height: 44px; padding: 0 clamp(12px, 1.4vw, 20px); text-align: center; color: var(--brass); transition: background .25s ease, color .25s ease; }
+  .modes button + button { border-left: 1px solid var(--hair); }
+  .modes button[aria-pressed="true"] { background: var(--linen); color: var(--night); }
+  .next .thumb { width: 76px; height: 60px; border-radius: 0; background: #151515 center / cover no-repeat; }
+  .next .label { display: block; color: var(--brass); margin-bottom: 7px; }
+  .next .name { font-size: clamp(15px, 1.2vw, 18px); line-height: 1.2; }
+  .next .go { width: 9px; height: 9px; border-right: 1px solid var(--linen); border-bottom: 1px solid var(--linen); transform: rotate(-45deg); margin-right: 4px; }
+  .clock { padding: 12px 18px; display: flex; flex-direction: column; justify-content: center; min-width: 108px; }
+  .clock .label { color: var(--brass); margin-top: 8px; }
+
+  /* the words rise in once the first picture is on screen */
+  .rise { opacity: 0; transform: translateY(16px); transition: opacity 1s ease, transform 1.2s var(--ease); }
+  .ready .rise { opacity: 1; transform: none; }
+  .ready .rise.d1 { transition-delay: .25s; } .ready .rise.d2 { transition-delay: .45s; } .ready .rise.d3 { transition-delay: .7s; }
+
+  .fine { padding: 28px var(--pad) 36px; border-top: 1px solid var(--hair); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; opacity: .7; }
+
+  @media (max-width: 720px) {
+    .bar { grid-template-columns: 1fr auto; } .mark { grid-column: 1; justify-self: start; letter-spacing: .42em; padding-left: 0; }
+    .cta { grid-column: 2; padding: 10px 12px; }
+    .foot { grid-template-columns: 1fr; gap: 20px; }
+    .side { width: 100%; } .next { flex: 1; min-width: 0; } .modes { flex: 1; } .modes button { flex: 1; padding: 0 6px; } .next .thumb { width: 64px; height: 52px; }
+    /* on a phone the headline sits up in the sky or the dark ceiling, clear of the lit opening */
+    .say h1 { position: absolute; left: var(--pad); right: var(--pad); top: calc(max(var(--pad), env(safe-area-inset-top)) + 76px); }
+    .say .body { margin-top: 0; } .say .label { margin-bottom: 10px; }
+    .display { font-size: clamp(27px, 7.6vw, 34px); }
+    .scrim { background: linear-gradient(to bottom, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, .5) 20%, rgba(0, 0, 0, 0) 38%),
+                         linear-gradient(to top, rgba(0, 0, 0, .82) 0%, rgba(0, 0, 0, .4) 26%, rgba(0, 0, 0, 0) 46%); }
+  }
+  /* a recorder is driving the page (?film): nothing eases on its own */
+  .film .rise { opacity: 1; transform: none; transition: none; } .film .swap, .film #zoom, .film .modes button { transition: none; } .film #zoom { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .rise, .swap, #zoom { transition: none; } }
+</style>
+</head>
+<body>
+<main class="trip" id="trip">
+  <div class="stage">
+    <canvas id="zoom" aria-hidden="true"></canvas>
+    <div class="scrim"></div>
+    <div class="hud">
+      <header class="bar rise">
+        <a class="mark" href="#trip" aria-label="Nooken">Nooken</a>
+        <button class="cta label" id="cta" type="button">Step inside</button>
+      </header>
+      <div class="foot">
+        <div class="say">
+          <p class="label rise d1"><span class="swap" id="room">01 · Inside the tube</span></p>
+          <h1 class="display rise d2">Your room<br>across the country.</h1>
+          <p class="body rise d3"><span class="swap" id="line">Your capsule travels deep underground through the dark.</span></p>
+        </div>
+        <div class="side rise d3">
+          <button class="next" id="next" type="button">
+            <span class="thumb" id="thumb"></span>
+            <span><span class="label">Next</span><span class="name swap" id="nextname">The cafe</span></span>
+            <span class="go" aria-hidden="true"></span>
+          </button>
+          <div class="modes gone" id="modes" role="group" aria-label="Room light">
+            <button type="button" class="label" data-mode="day" aria-pressed="false">Day</button>
+            <button type="button" class="label" data-mode="evening" aria-pressed="true">Evening</button>
+            <button type="button" class="label" data-mode="night" aria-pressed="false">Night</button>
+          </div>
+          <div class="clock" aria-live="off">
+            <span class="display small">760</span>
+            <span class="label">mph</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="fine">
+  <span class="label">A concept by JCG Studio. Imagery made with AI image tools.</span>
+  <span class="label">The service, speed and offer are placeholders.</span>
+</footer>
+<script src="portals.js?v=20261202p"></script>
+<script src="zoom.js?v=20261202p"></script>
+</body>
+</html>
